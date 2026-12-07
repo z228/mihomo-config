@@ -51,7 +51,7 @@ if (dnsSources.length) {
   for (const sourceName of dnsSources) {
     const source = ($substore.read("subs") || []).find(item => item.name === sourceName);
     if (source?.source !== "remote" || !source.url) throw new Error("The " + sourceName + " source URL is missing");
-    const sourceResponse = await $substore.http.get({ url: source.url, headers: { "User-Agent": "clash.meta" } });
+    const sourceResponse = await $substore.http.get({ url: source.url, headers: { "User-Agent": "clash.meta/v1.19.31" } });
     const resolvers = ProxyUtils.yaml.safeLoad(sourceResponse.body)?.dns?.["proxy-server-nameserver"];
     if (!Array.isArray(resolvers) || !resolvers.length || resolvers.some(value => typeof value !== "string" || !value)) {
       throw new Error("The " + sourceName + " proxy DNS is missing or invalid");
