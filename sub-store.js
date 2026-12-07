@@ -30,10 +30,7 @@ const incoming = typeof $content === "string" ? ProxyUtils.yaml.safeLoad($conten
 if (!Array.isArray(incoming?.proxies) || !incoming.proxies.length) {
   throw new Error("The selected subscription contains no nodes");
 }
-config.proxies = incoming.proxies.filter(proxy =>
-  !/(?:^|[^\d.])6(?:\.0+)?\s*(?:[x×倍])|[x×]\s*6(?:\.0+)?(?![\d.])/i.test(proxy.name)
-);
-if (!config.proxies.length) throw new Error("No nodes remain after excluding 6x nodes");
+config.proxies = incoming.proxies;
 const collection = ($substore.read("collections") || [])
   .find(item => item.name === $file.sourceName);
 const selectedSources = collection?.subscriptions || [];
